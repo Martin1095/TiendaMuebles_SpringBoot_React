@@ -1,9 +1,14 @@
 package com.tiendaMuebles.tienda.model;
 
+import java.util.HashSet;
+import java.util.Set;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,9 +20,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder 
 @Entity 
-@Table (name = "Productos")
+@Table (name = "productos")
 public class Producto{
-
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id_producto;
 
@@ -41,4 +45,10 @@ public class Producto{
 
     @Column(nullable = false, length = 6)
     private int precio;
+
+    @ManyToMany
+    @JoinTable(name = "categorias",
+        joinColumns = @JoinColumn(name = "id_producto"),
+        inverseJoinColumns = @JoinColumn(name = "id_categoria"))
+    private Set<Categoria> categoria = new HashSet<>();
 }
