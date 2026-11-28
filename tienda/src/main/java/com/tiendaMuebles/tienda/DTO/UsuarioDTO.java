@@ -15,7 +15,7 @@ public class UsuarioDTO {
     private String correo;
 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    private String contraseña;
+    private String password;
 
     private Integer id_rol;
 }

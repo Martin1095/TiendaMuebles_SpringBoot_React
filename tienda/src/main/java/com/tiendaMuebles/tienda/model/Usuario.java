@@ -29,7 +29,7 @@ public class Usuario {
     private String correo;
     
     @Column(nullable = false, length = 100)
-    private String contraseña;
+    private String password;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_rol")
