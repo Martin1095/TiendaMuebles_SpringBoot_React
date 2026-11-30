@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import java.security.Principal;
+import com.tiendaMuebles.tienda.repository.UsuarioRepository;
+import com.tiendaMuebles.tienda.model.Usuario;
 
 import com.tiendaMuebles.tienda.DTO.PedidoDTO;
 import com.tiendaMuebles.tienda.service.PedidoService;
@@ -28,6 +31,9 @@ public class PedidoController {
     @Autowired
     private PedidoService pedidoService;
 
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
     @GetMapping
     @Operation(summary = "Listar pedidos")
     public List<PedidoDTO> listar() {
@@ -42,8 +48,18 @@ public class PedidoController {
 
     @PostMapping
     @Operation(summary = "Crear")
-    public ResponseEntity<PedidoDTO> crear(@RequestBody PedidoDTO dto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(pedidoService.guardar(dto));
+    public ResponseEntity<PedidoDTO> crear(
+            @RequestBody PedidoDTO dto, Principal principal) {
+
+        Usuario usuario = usuarioRepository
+                .findByCorreo(principal.getName())
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        dto.setId_usuario(usuario.getId_usuario());
+        dto.setId_estado(1);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(pedidoService.guardar(dto));
     }
 
     @PutMapping("/{id}")

@@ -59,10 +59,15 @@ public class ProductoService {
         producto.setMedida_profundidad(dto.getMedida_profundidad());
         producto.setPeso(dto.getPeso());
         producto.setPrecio(dto.getPrecio());
+        producto.setDescripcion(dto.getDescripcion());
+        if (dto.getDestacado() != null) {
+            producto.setDestacado(dto.getDestacado());
+        }
         if (dto.getId_categorias() != null) {
             producto.setCategorias(new HashSet<>(categoriaRepository.findAllById(dto.getId_categorias())));
         }
     }
+
 
     private ProductoDTO convertirADTO(Producto p) {
         ProductoDTO dto = new ProductoDTO();
@@ -74,6 +79,8 @@ public class ProductoService {
         dto.setMedida_profundidad(p.getMedida_profundidad());
         dto.setPeso(p.getPeso());
         dto.setPrecio(p.getPrecio());
+        dto.setDescripcion(p.getDescripcion());
+        dto.setDestacado(p.isDestacado());
         dto.setId_categorias(p.getCategorias().stream().map(c -> c.getId_categoria()).toList());
         return dto;
     }

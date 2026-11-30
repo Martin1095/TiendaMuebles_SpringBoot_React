@@ -19,8 +19,8 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder 
-@Entity 
+@Builder
+@Entity
 @Table (name = "producto")
 public class Producto{
     @Id
@@ -47,6 +47,13 @@ public class Producto{
 
     @Column(nullable = false, length = 6)
     private int precio;
+
+    @Column(length = 500)
+    private String descripcion;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private boolean destacado = false;
 
     @ManyToMany
     @JoinTable(name = "categorias",
